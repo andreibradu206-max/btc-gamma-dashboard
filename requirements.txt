@@ -1,6 +1,5 @@
-Plain text
 streamlit
 pandas
 numpy
-request
+requests
 plotly
