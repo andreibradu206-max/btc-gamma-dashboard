@@ -258,10 +258,26 @@ def find_gamma_flip(df, spot, call_sign, put_sign):
 
 if st.button("Refresh market data"):
     st.cache_data.clear()
-
 try:
     with st.spinner("Loading Deribit BTC options..."):
         spot, options = get_market_data()
+
+        expiry_dates = sorted(
+            options["expiry"].dt.strftime("%d %b %Y").unique()
+        )
+
+        expiry_choices = ["All expiries"] + expiry_dates
+
+        selected_expiry = st.selectbox(
+            "Select Options Expiry",
+            expiry_choices
+        )
+
+        if selected_expiry != "All expiries":
+            options = options[
+                options["expiry"].dt.strftime("%d %b %Y")
+                == selected_expiry
+            ].copy()
 
         calculated = calculate_gex(
             options,
