@@ -1,0 +1,6 @@
+Plain text
+streamlit
+pandas
+numpy
+request
+plotly
